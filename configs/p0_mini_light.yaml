@@ -1,0 +1,15 @@
+# Mini pilot (preliminary, single run): light workload only, every split + default, 1 repetition.
+# Run before the week-2 deadline; NOT the full P0 protocol (p0_pilot.yaml).
+name: p0_mini_light
+experiment: sweep
+datasets: [organamnist]
+workloads: [L]
+models: [resnet18]
+subset: 12800
+batch: {L: 128}
+reps: 1
+warm: 5
+window: 15
+iso_probes: false
+budget: {cpus: auto}
+out: results/raw_mini

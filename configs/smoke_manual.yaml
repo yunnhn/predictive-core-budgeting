@@ -1,0 +1,12 @@
+name: smoke_manual
+experiment: methods
+datasets: [synthetic]
+workloads: [L]
+models: [tiny_cnn]
+subset: 512
+batch: {L: 64, H: 16}
+seeds: [0]
+methods: [pcb, manual]
+eval_warm: 2
+eval_window: 3
+out: results/smoke

@@ -1,0 +1,15 @@
+# P0 pilot (paper III-F): one laptop, ResNet-18, every split + default, L and H, 3 repetitions, count-only.
+name: p0_pilot
+experiment: sweep
+datasets: [organamnist]
+workloads: [L, H]
+models: [resnet18]
+subset: 12800          # [proposed] fixed training subset
+batch: {L: 128, H: 64} # [proposed]
+reps: 3
+warm: 5               # W = 5 s (same as E1, Table II)
+window: 20             # M = 20 s
+iso_probes: false      # eta is computed in E2 calibration, not in the pilot
+affinity: count        # paper III-A: no pinning
+budget: {cpus: auto}   # or an explicit list of logical CPU ids, P-cores first
+out: results/raw

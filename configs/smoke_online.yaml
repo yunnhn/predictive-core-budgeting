@@ -1,0 +1,10 @@
+name: smoke_online
+experiment: online
+datasets: [synthetic]
+workloads: [H]
+models: [tiny_cnn]
+subset: 512
+batch: {L: 64, H: 16}
+seeds: [0]
+online: {epochs: 4, epoch_subset: 256, shift_epoch: 3, adapt: [false, true]}
+out: results/smoke

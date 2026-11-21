@@ -1,0 +1,12 @@
+torch>=2.1
+torchvision>=0.16
+medmnist>=3.0
+numpy
+pillow
+psutil
+threadpoolctl
+pyyaml
+scipy
+matplotlib
+py-cpuinfo
+# optional: timm (DeiT-Tiny)

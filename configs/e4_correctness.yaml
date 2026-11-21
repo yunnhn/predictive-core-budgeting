@@ -1,0 +1,17 @@
+# E4 correctness: full training split, validation accuracy. Fill n_p of the worst split from E1.
+name: e4_correctness
+experiment: correctness
+datasets: [organamnist]
+workloads: [L]
+models: [resnet18]
+subset: null           # full training split
+batch: {L: 128, H: 64}
+seeds: [0, 1, 2]
+correctness:
+  epochs: {L: 10, H: 3}
+  configs:
+    - {name: default}
+    - {name: pcb}
+    - {name: worst, n_p: 1}   # replace with the worst split found in E1 on this machine
+budget: {cpus: auto}
+out: results/raw

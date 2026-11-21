@@ -1,0 +1,13 @@
+# Smoke test: synthetic data, tiny model, very short probes. Run with --quick. Not for the paper.
+name: smoke
+experiment: sweep
+datasets: [synthetic]
+workloads: [L, H]
+models: [tiny_cnn]
+subset: 512
+batch: {L: 64, H: 16}
+reps: 1
+warm: 2
+window: 3
+iso_probes: true
+out: results/smoke

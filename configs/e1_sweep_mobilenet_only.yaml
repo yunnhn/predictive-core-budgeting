@@ -1,0 +1,15 @@
+# E1 for laptop-nandana: MobileNetV2 only. ResNet-18 there is the P0 pilot (identical W, M, reps, mode).
+name: e1_sweep
+experiment: sweep
+datasets: [organamnist]
+workloads: [L, H]
+models: [mobilenet_v2]   # ResNet-18 on this laptop comes from P0 (same settings)
+subset: 12800
+batch: {L: 128, H: 64}
+reps: 3
+warm: 5
+window: 20
+iso_probes: false      # set true on 1-2 machines to analyze eta for every split
+affinity: count
+budget: {cpus: auto}
+out: results/raw

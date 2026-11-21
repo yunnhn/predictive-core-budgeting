@@ -1,0 +1,10 @@
+name: smoke_correctness
+experiment: correctness
+datasets: [synthetic]
+workloads: [L]
+models: [tiny_cnn]
+subset: 512
+batch: {L: 64, H: 16}
+seeds: [0, 1]
+correctness: {epochs: {L: 2, H: 1}, configs: [{name: default}, {name: pcb}, {name: worst, n_p: 1}]}
+out: results/smoke

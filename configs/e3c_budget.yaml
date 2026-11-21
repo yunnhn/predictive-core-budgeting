@@ -1,0 +1,14 @@
+# E3c calibration budget: minimal vs reliable protocol (2 machines). Also runs the isolated-only ablation live.
+name: e3c_budget
+experiment: methods
+datasets: [organamnist]
+workloads: [L, H]
+models: [resnet18]
+subset: 12800
+batch: {L: 128, H: 64}
+seeds: [0, 1, 2]
+methods: [pcb, pcb_reliable, pcb_isolated_only]
+eval_warm: 10
+eval_window: 60
+budget: {cpus: auto}
+out: results/raw

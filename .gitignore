@@ -1,0 +1,8 @@
+datasets/
+results/smoke/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+results/smoke_old/
+results/raw_old/
+results_*.log

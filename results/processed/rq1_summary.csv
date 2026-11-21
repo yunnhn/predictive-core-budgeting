@@ -1,0 +1,3 @@
+machine,dataset,workload,model,N,best_n_p,X_star,X_default,default_penalty_pct,equal_pinned_penalty_pct,spread_pct
+laptop-nandana,organamnist,H,resnet18,12,1,60.58468986901128,51.241207385207325,15.422184225099237,22.944463631223606,63.907747911748494
+laptop-nandana,organamnist,L,resnet18,12,10,237.90164934697248,157.97210315474553,33.59772679661085,33.53729573727513,43.64863239091886

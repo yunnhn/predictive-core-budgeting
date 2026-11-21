@@ -1,0 +1,20 @@
+# E3b online adaptation under a workload shift (2 machines). [proposed] thresholds fixed after the pilot.
+name: e3b_online
+experiment: online
+datasets: [organamnist]
+workloads: [H]
+models: [resnet18]
+subset: 12800
+batch: {L: 128, H: 64}
+seeds: [0, 1, 2]
+online:
+  epochs: 8
+  epoch_subset: 3200
+  shift_epoch: 4       # ColorJitter + GaussianBlur added from this epoch
+  adapt: [false, true]
+  omega_hi: 0.10
+  omega_lo: 0.02
+  gain: 0.02
+  max_changes: 3
+budget: {cpus: auto}
+out: results/raw
