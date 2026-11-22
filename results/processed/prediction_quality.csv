@@ -1,0 +1,13 @@
+machine,dataset,workload,model,mape_pct,kendall_tau
+laptop-nandana,organamnist,L,resnet18,31.243312494258223,-0.3090909090909091
+laptop-nandana,organamnist,L,resnet18,31.29721105062673,-0.3090909090909091
+laptop-nandana,organamnist,L,resnet18,30.728927033202446,-0.3090909090909091
+laptop-nandana,organamnist,L,mobilenet_v2,15.772835431529664,0.34545454545454546
+laptop-nandana,organamnist,L,mobilenet_v2,17.746274176411426,0.34545454545454546
+laptop-nandana,organamnist,L,mobilenet_v2,23.598270721272385,0.34545454545454546
+laptop-nandana,organamnist,H,resnet18,32.98280117321364,0.9636363636363636
+laptop-nandana,organamnist,H,resnet18,34.19687121926669,0.9636363636363636
+laptop-nandana,organamnist,H,resnet18,34.74155567443983,0.9636363636363636
+laptop-nandana,organamnist,H,mobilenet_v2,15.066650059056991,0.41818181818181815
+laptop-nandana,organamnist,H,mobilenet_v2,4.739676506560945,0.8909090909090909
+laptop-nandana,organamnist,H,mobilenet_v2,13.188352436465415,0.5272727272727272

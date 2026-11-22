@@ -1,0 +1,13 @@
+machine,dataset,workload,model,variant,n_p,regret_pct
+laptop-nandana,organamnist,L,resnet18,isolated_only,1,30.444269572705963
+laptop-nandana,organamnist,L,resnet18,isolated_only,1,30.444269572705963
+laptop-nandana,organamnist,L,resnet18,isolated_only,1,30.444269572705963
+laptop-nandana,organamnist,L,mobilenet_v2,isolated_only,1,10.723282129520591
+laptop-nandana,organamnist,L,mobilenet_v2,isolated_only,1,10.723282129520591
+laptop-nandana,organamnist,L,mobilenet_v2,isolated_only,1,10.723282129520591
+laptop-nandana,organamnist,H,resnet18,isolated_only,1,0.0
+laptop-nandana,organamnist,H,resnet18,isolated_only,1,0.0
+laptop-nandana,organamnist,H,resnet18,isolated_only,1,0.0
+laptop-nandana,organamnist,H,mobilenet_v2,isolated_only,6,15.985319829669335
+laptop-nandana,organamnist,H,mobilenet_v2,isolated_only,1,6.572236098962483
+laptop-nandana,organamnist,H,mobilenet_v2,isolated_only,6,15.985319829669335
