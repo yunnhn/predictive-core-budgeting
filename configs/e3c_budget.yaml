@@ -7,7 +7,7 @@ models: [resnet18]
 subset: 12800
 batch: {L: 128, H: 64}
 seeds: [0, 1, 2]
-methods: [pcb, pcb_reliable, pcb_isolated_only]
+methods: [pcb, pcb_v1, short_sweep]
 eval_warm: 10
 eval_window: 60
 budget: {cpus: auto}

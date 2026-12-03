@@ -1,0 +1,15 @@
+# Smoke test of the diag runner (synthetic data). Run with --quick. Not for the paper.
+# Light ResNet-18 (small drop in the first E2 run) against heavy ResNet-18 (large drop).
+name: smoke_diag
+experiment: diag
+datasets: [synthetic]
+workloads: [L, H]
+models: [tiny_cnn]
+subset: 512
+batch: {L: 64, H: 16}
+warm: 5
+window: 20
+diag: {refs: [0, 1, 6, 10]}
+affinity: count
+budget: {cpus: auto}
+out: results/smoke

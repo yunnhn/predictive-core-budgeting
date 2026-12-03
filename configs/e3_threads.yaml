@@ -1,0 +1,17 @@
+# Thread-effect test (reviewer V2 [20]), pilot laptop only. About 50 min on the i5-12500H.
+# n_p = 0 and 1 with fewer computation threads than N - n_p (idle cores), plus the budgeted split ("full")
+# as a same-session reference. Compare n_p = 0, n_t = 2 with the best light split of E1 (n_p = 10, n_t = 2).
+name: e3_threads
+experiment: threads
+datasets: [organamnist]
+workloads: [L, H]
+models: [resnet18, mobilenet_v2]
+subset: 12800
+batch: {L: 128, H: 64}
+reps: 3
+warm: 5
+window: 20
+threads: {n_p: [0, 1], n_t: [2, 4, 8, full]}
+affinity: count
+budget: {cpus: auto}
+out: results/raw

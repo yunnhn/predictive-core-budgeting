@@ -5,7 +5,7 @@ Tujuannya: membagi N core fisik antara **worker DataLoader (n_p)** dan **thread 
 
 > Status: semua bagian kode sudah lolos smoke test dengan data sintetis. Hasil asli yang sudah ada baru **mini-pilot beban ringan** (`configs/p0_mini_light.yaml`, 1 ulangan, 20 Nov 2026, log di `results/raw_mini/`). Pilot lengkap dan E1–E4 belum dijalankan. Semua pengaturan bertanda `[proposed]` di config masih usulan.
 
-> **Anggota kelompok:** ikuti [PANDUAN_ANGGOTA.md](PANDUAN_ANGGOTA.md) untuk menjalankan E1 dan E2 di laptop masing-masing.
+> **V3 (Desember 2026, setelah review V2):** anggota menjalankan `configs/e1_v3.yaml` (5 ulangan) dan `configs/e2_v3.yaml` (PCB vs default, short sweep, Plumber-style); lihat [PANDUAN_SUPER_MUDAH.md](PANDUAN_SUPER_MUDAH.md) atau [PANDUAN_ANGGOTA.md](PANDUAN_ANGGOTA.md). Laptop pilot juga menjalankan ablation grid-only, uji efek thread dan diagnosa sesi lambat; lihat [PANDUAN_NANDANA.md](PANDUAN_NANDANA.md). Hasil paper V2 ada di `results/raw_v2/`.
 
 ## 1. Instalasi
 

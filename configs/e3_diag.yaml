@@ -1,0 +1,15 @@
+# E2-slowdown check (reviewer V2 [25]), pilot laptop only. About 45 min on the i5-12500H.
+# Light ResNet-18 (small drop in the first E2 run) against heavy ResNet-18 (large drop).
+name: e3_diag
+experiment: diag
+datasets: [organamnist]
+workloads: [L, H]
+models: [resnet18]
+subset: 12800
+batch: {L: 128, H: 64}
+warm: 5
+window: 20
+diag: {refs: [0, 1, 6, 10]}
+affinity: count
+budget: {cpus: auto}
+out: results/raw

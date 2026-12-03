@@ -16,6 +16,7 @@ from torch.utils.data import DataLoader
 from . import DEFAULT_THREADS
 from .affinity import WorkerInit, main_affinity_for, reset_affinity, set_process_affinity, split_budget
 from .data import build_dataset
+from .diag import n_children
 from .models import build_model, build_optimizer
 from .monitor import Monitor
 
@@ -89,6 +90,9 @@ class Session:
 
         train=False gives the isolated data-preparation probe P(n) (no model)."""
         warm, window = self._d(warm), self._d(window)
+        if seed is None:  # probes of the methods (paper Table II: calibration probes use 1000 + seed)
+            seed = 1000 + self.seed
+        children_before = n_children()  # leftover workers from earlier probes (reviewer V2 [25])
         self.apply(n_p, n_t, mode)
         dl = self.loader(n_p, mode, seed=seed)
         mon = Monitor() if monitor else None
@@ -131,14 +135,14 @@ class Session:
             "n_p": n_p, "n_t": n_t if mode != "none" else (n_t or DEFAULT_THREADS), "mode": mode,
             "train": train, "X": samples / (te - ts), "omega": wait / (wait + comp) if (wait + comp) else 0.0,
             "cv": cv, "extended": extended, "n_batches": len(rec), "startup_s": t_first,
-            "window_s": te - ts, "wall_s": time.perf_counter() - t0,
+            "window_s": te - ts, "wall_s": time.perf_counter() - t0, "children_before": children_before,
         }
         if mon:
             out["monitor"] = mon.stop()
         return out
 
     def iso_T(self, n, warm=2.0, window=5.0):
-        """Isolated computation probe T(n): 8 pre-built batches, n threads (pinned only in pinned mode), no workers."""
+        """Isolated computation probe T(n): 8 pre-built batches, n threads, no workers; pinned mode: first n CPUs of B, count mode: all of B."""
         warm, window = self._d(warm), self._d(window)
         if self._cached is None:
             self.apply(0, self.N, "count")
@@ -146,6 +150,8 @@ class Session:
             self._cached = list(itertools.islice(dl, 8))
         if self.mode == "pinned":
             set_process_affinity(self.budget[:n])
+        elif self.mode == "count":  # same N-CPU mask as the splits it predicts (V2 review [21])
+            set_process_affinity(self.budget)
         else:
             reset_affinity()
         torch.set_num_threads(n)

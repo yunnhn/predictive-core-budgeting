@@ -7,7 +7,7 @@ models: [resnet18, mobilenet_v2]
 subset: 12800
 batch: {L: 128, H: 64}
 seeds: [0, 1, 2]
-methods: [pcb, default, equal, manual, plumber_style, autotune_style, pcb_isolated_only]  # paper Table IV + ablation
+methods: [pcb, short_sweep, default, equal, manual, plumber_style, autotune_style]  # paper Table IV; the isolated-only ablation is computed from the pcb log
 eval: e1_lookup        # paper III-F: throughput of the chosen split read from E1
 eval_warm: 5           # only for configurations E1 does not contain (AUTOTUNE-style)
 eval_window: 20

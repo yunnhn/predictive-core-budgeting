@@ -1,0 +1,13 @@
+# Smoke test of the V3 method set (synthetic data). Run with --quick. Not for the paper.
+name: smoke_v3_methods
+experiment: methods
+datasets: [synthetic]
+workloads: [L]
+models: [tiny_cnn]
+subset: 512
+batch: {L: 64, H: 16}
+seeds: [0]
+methods: [pcb, default, short_sweep, plumber_style, grid_only]
+eval_warm: 2
+eval_window: 3
+out: results/smoke

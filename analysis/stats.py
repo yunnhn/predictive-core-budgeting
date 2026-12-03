@@ -1,6 +1,7 @@
-"""Analysis for RQ1-RQ3 (paper Sections III-N and III-P).
+"""Analysis for RQ1-RQ3 (paper Sections III-F and III-G).
 
-    python analysis/stats.py --raw results/raw --out results/processed
+    python analysis/stats.py --raw results/raw --out results/processed \
+        --v1 results/raw_v2/e2_methods_laptop-nandana.jsonl   (first E2 run, original procedure)
 
 Writes CSV tables and prints a summary. Nothing here produces numbers that were not measured:
 every value comes from the JSONL logs written by scripts/run_experiment.py.
@@ -16,9 +17,12 @@ import numpy as np
 CELL = ("machine", "dataset", "workload", "model")
 
 
-def load(raw):
+def load(raw, v1=None):
+    """All JSONL logs in `raw`. `v1` optionally adds the first E2 run (original procedure): only its
+    proposed-method records are kept, relabelled "pcb_v1", because the baselines were rerun."""
     recs = []
-    for path in sorted(glob.glob(os.path.join(raw, "*.jsonl"))):
+    paths = sorted(glob.glob(os.path.join(raw, "*.jsonl")))
+    for path in paths + ([v1] if v1 else []):
         if os.path.basename(path) == "workers.jsonl":  # worker thread/affinity log, not results
             continue
         machine = None
@@ -31,6 +35,13 @@ def load(raw):
                     machine = r.get("machine")
                     continue
                 r["machine"] = machine
+                if path == v1:
+                    if r.get("type") != "method" or r.get("method") != "pcb":
+                        continue
+                    r["method"] = "pcb_v1"
+                # records of the original procedure (first E2 run) are reported as pcb_v1
+                if r.get("type") == "method" and r.get("method") == "pcb" and                         (r.get("calib_log") or {}).get("protocol") in ("minimal", "v1"):
+                    r["method"] = "pcb_v1"
                 recs.append(r)
     return recs
 
@@ -145,6 +156,28 @@ def eta_table(recs, cell_means):
 
 
 # ---------------- RQ2 / RQ3 ----------------
+def _ranked(values, tie=0.01):
+    """Same ranking rule as pcb.calibrate: descending, ties within 1% go to the smaller n_p."""
+    import functools
+
+    def cmp(a, b):
+        va, vb = values[a], values[b]
+        if abs(va - vb) <= tie * max(va, vb):
+            return a - b
+        return -1 if va > vb else 1
+
+    return sorted(values, key=functools.cmp_to_key(cmp))
+
+
+def t_break_even(t_cal, x_def, x_m):
+    """Paper III-G: t_be = t_cal / (1 - X_default / X_m); infinite when X_m <= X_default."""
+    if x_def is None or x_m is None or not np.isfinite(x_m):
+        return None
+    if x_m <= x_def:
+        return float("inf")
+    return t_cal / (1.0 - x_def / x_m)
+
+
 def method_tables(recs, cell_means, default_means=None):
     default_means = default_means or {}
     per = defaultdict(list)
@@ -153,34 +186,56 @@ def method_tables(recs, cell_means, default_means=None):
         if r.get("type") != "method":
             continue
         per[(key(r), r["method"])].append(r)
-        if r["method"] in ("pcb", "pcb_reliable") and r["calib_log"].get("R_iso"):
-            calib[key(r)].append(r["calib_log"])
+        if r["method"] in ("pcb", "pcb_v1") and r["calib_log"].get("R_iso"):
+            calib[(key(r), r["method"])].append(r)
     rows, regret = [], defaultdict(dict)
     for (k, meth), rs in sorted(per.items(), key=lambda x: (str(x[0][0]), x[0][1])):
         xstar = max(cell_means[k].values()) if k in cell_means else None
         X = np.array([e1_lookup(r, cell_means.get(k, {}), default_means.get(k)) for r in rs], float)
         reg = None if xstar is None else 100 * (xstar - X.mean()) / xstar
         regret[meth][k] = reg
+        t_cal = float(np.mean([r["tuning_s"] for r in rs]))
         rows.append(dict(zip(CELL, k), method=meth, n_seeds=len(rs), X_mean=X.mean(),
                          X_sd=X.std(ddof=1) if len(X) > 1 else 0.0, regret_pct=reg,
-                         tuning_s_mean=np.mean([r["tuning_s"] for r in rs]),
+                         regret_seeds=";".join(f"{100 * (xstar - x) / xstar:.1f}" for x in X) if xstar else "",
+                         tuning_s_mean=t_cal, tuning_s_min=min(r["tuning_s"] for r in rs),
+                         tuning_s_max=max(r["tuning_s"] for r in rs),
+                         t_be_s=t_break_even(t_cal, default_means.get(k), X.mean()),
                          n_p_chosen=";".join(str(r["choice"]["n_p"]) for r in rs)))
-    # offline ablation A1 (isolated-only) and prediction quality, scored with E1 throughput
-    abl, pred = [], []
-    for k, logs in calib.items():
+    # ablation (isolated-only), prediction quality, eta and candidate coverage, scored with E1 throughput
+    abl, pred, etas = [], [], []
+    for (k, meth), rs in calib.items():
         if k not in cell_means:
             continue
         xs, xstar = cell_means[k], max(cell_means[k].values())
-        for lg in logs:
+        nstar = max(xs, key=xs.get)
+        tag = "" if meth == "pcb" else "_v1"
+        for r in rs:
+            lg = r["calib_log"]
             R = {int(n): v for n, v in lg["R_iso"].items()}
-            pick = max(R, key=R.get)
-            abl.append(dict(zip(CELL, k), variant="isolated_only", n_p=pick,
+            pick = _ranked(R)[0]
+            probed = sorted(int(n) for n in lg["R_obs"])
+            abl.append(dict(zip(CELL, k), variant="isolated_only" + tag, seed=r["seed"], n_p=pick,
                             regret_pct=100 * (xstar - xs.get(pick, np.nan)) / xstar))
+            abl.append(dict(zip(CELL, k), variant="full" + tag, seed=r["seed"], n_p=r["choice"]["n_p"],
+                            regret_pct=100 * (xstar - xs.get(r["choice"]["n_p"], np.nan)) / xstar))
             common = [n for n in R if n in xs]
             if len(common) >= 2:
                 p, m = np.array([R[n] for n in common]), np.array([xs[n] for n in common])
-                pred.append(dict(zip(CELL, k), mape_pct=100 * np.mean(np.abs(p - m) / m), kendall_tau=kendall(p, m)))
-    return rows, regret, abl, pred
+                pred.append(dict(zip(CELL, k), variant="pcb" + tag, seed=r["seed"],
+                                 mape_pct=100 * np.mean(np.abs(p - m) / m), kendall_tau=kendall(p, m),
+                                 fit_P=lg["fit_P"]["kind"], fit_T=lg["fit_T"]["kind"],
+                                 sigma_P=lg["fit_P"].get("sigma", lg["fit_P"].get("f")),
+                                 kappa_P=lg["fit_P"].get("kappa"),
+                                 sigma_T=lg["fit_T"].get("sigma", lg["fit_T"].get("f")),
+                                 kappa_T=lg["fit_T"].get("kappa"),
+                                 n_probed=len(probed), oracle_probed=nstar in probed,
+                                 probed=";".join(map(str, probed)), top3=";".join(str(n) for n in _ranked(R)[:3]),
+                                 t_cal_s=r["tuning_s"],
+                                 t_startup_s=sum(pr.get("startup_s", 0.0) for pr in lg.get("probes", []))))
+            for n, e in (lg.get("eta") or {}).items():
+                etas.append(dict(zip(CELL, k), variant="pcb" + tag, seed=r["seed"], n_p=int(n), eta=e))
+    return rows, regret, abl, pred, etas
 
 
 def e1_lookup(r, xs, x_default):
@@ -199,7 +254,7 @@ def compare(regret, ref="pcb"):
     if ref not in regret:
         return out
     for meth, cells in regret.items():
-        if meth == ref:
+        if meth == ref or meth.startswith("pcb"):  # deployable baselines only
             continue
         common = [k for k in cells if k in regret[ref] and cells[k] is not None and regret[ref][k] is not None]
         if len(common) < 2:
@@ -252,19 +307,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default="results/raw")
     ap.add_argument("--out", default="results/processed")
+    ap.add_argument("--v1", default=None, help="E2 log of the original procedure, reported as pcb_v1")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    recs = load(a.raw)
+    recs = load(a.raw, a.v1)
     split_rows, rq1, cell_means = sweep_tables(recs)
     default_means = {(r["machine"], r["dataset"], r["workload"], r["model"]): r["X_default"] for r in rq1}
     write_csv(os.path.join(a.out, "e1_splits.csv"), split_rows)
     write_csv(os.path.join(a.out, "rq1_summary.csv"), rq1)
     write_csv(os.path.join(a.out, "eta_e1.csv"), eta_table(recs, cell_means))
-    rows, regret, abl, pred = method_tables(recs, cell_means, default_means)
+    rows, regret, abl, pred, etas = method_tables(recs, cell_means, default_means)
     write_csv(os.path.join(a.out, "e2_methods.csv"), rows)
     write_csv(os.path.join(a.out, "e3a_ablation.csv"), abl)
     write_csv(os.path.join(a.out, "prediction_quality.csv"), pred)
-    cmp_rows = compare(regret)
+    write_csv(os.path.join(a.out, "eta_calibration.csv"), etas)
+    cmp_rows = compare(regret, ref="pcb" if "pcb" in regret else "pcb_v1")
     write_csv(os.path.join(a.out, "rq2_tests.csv"), cmp_rows)
     write_csv(os.path.join(a.out, "e3b_online.csv"), online_table(recs))
     write_csv(os.path.join(a.out, "e4_correctness.csv"), correctness_table(recs))
@@ -274,7 +331,7 @@ def main():
         print(f"  {r['machine']}/{r['dataset']}/{r['workload']}/{r['model']}: best n_p={r['best_n_p']} "
               f"spread={r['spread_pct']:.1f}% default penalty={r['default_penalty_pct'] if r['default_penalty_pct'] is None else round(r['default_penalty_pct'], 1)}%")
     if cmp_rows:
-        print("RQ2 (pcb vs baselines; positive = baseline worse, percentage points of regret):")
+        print("RQ2 (proposed vs baselines; positive = baseline worse, percentage points of regret):")
         for r in cmp_rows:
             print(f"  {r['baseline']}: median diff {r['median_diff_pp']:.2f} pp [{r['ci_low']:.2f}, {r['ci_high']:.2f}], "
                   f"r={r['rank_biserial']:.2f}, p_holm={r['p_holm']}")

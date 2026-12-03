@@ -8,6 +8,8 @@ Experiment kinds
   methods      E2 / E3c: allocation methods, each followed by an evaluation window
   online       E3b: static calibrated split vs online adaptation under a workload shift
   correctness  E4: full training with validation accuracy for given configurations
+  threads      thread-effect test: splits with fewer threads than N - n_p (reviewer V2 [20])
+  diag         E2-slowdown check: reference splits before/after calibration and reversed probes ([25])
 Results are appended to results/raw/<experiment>_<machine>.jsonl
 """
 import argparse
@@ -120,7 +122,7 @@ def run_online(cfg, budget, out, args):
             for adaptive in oc.get("adapt", [False, True]):
                 sess = make_session(cfg, ds, w, m, budget, seed, args)
                 set_seed(seed)
-                cal = calibrate(sess, "minimal")
+                cal = calibrate(sess)
                 out.write({"type": "online_calib", "dataset": ds, "workload": w, "model": m, "seed": seed,
                            "adaptive": adaptive, "calib_log": cal})
                 ad = OnlineAdapter(sess.N, oc.get("omega_hi", 0.10), oc.get("omega_lo", 0.02),
@@ -148,7 +150,7 @@ def run_correctness(cfg, budget, out, args):
                 if conf["name"] == "default":
                     n_p, mode = 0, "none"
                 elif conf["name"] == "pcb":
-                    n_p, mode = calibrate(sess, "minimal")["n_p"], sess.mode
+                    n_p, mode = calibrate(sess)["n_p"], sess.mode
                 else:  # fixed split, e.g. the worst split from E1: {name: worst, n_p: 1}
                     n_p, mode = int(conf["n_p"]), conf.get("mode", sess.mode)
 
@@ -162,7 +164,89 @@ def run_correctness(cfg, budget, out, args):
                 sess.close()
 
 
-RUNNERS = {"sweep": run_sweep, "methods": run_methods, "online": run_online, "correctness": run_correctness}
+def run_threads(cfg, budget, out, args):
+    """Thread-effect test (reviewer V2 [20]): splits with fewer computation threads than N - n_p, leaving cores
+    idle. If n_p = 0 with few threads already matches the best E1 split, the gain comes from limiting intra-op
+    threads and not from dividing cores between data and computation. n_t = "full" is the budgeted split
+    N - n_p, measured in the same session as a reference."""
+    tc = cfg.get("threads", {})
+    warm, window = cfg.get("warm", 5), cfg.get("window", 20)
+    for ds, w, m in cells(cfg):
+        sess = make_session(cfg, ds, w, m, budget, 0, args)
+        cell = dict(dataset=ds, workload=w, model=m, N=sess.N)
+        confs = []
+        for n_p in tc.get("n_p", [0, 1]):
+            for n_t in tc.get("n_t", [2, 4, 8, "full"]):
+                nt = sess.N - int(n_p) if n_t == "full" else int(n_t)
+                if 0 <= int(n_p) < sess.N and 1 <= nt <= sess.N - int(n_p):
+                    confs.append((int(n_p), nt))
+        confs = list(dict.fromkeys(confs))
+        for rep in range(cfg.get("reps", 3)):
+            order = confs[:]
+            random.Random(100 + rep).shuffle(order)
+            for n_p, n_t in order:
+                sess.restore()
+                r = sess.measure(n_p, n_t, sess.mode, warm, window, seed=rep)
+                out.write({"type": "threads", **cell, "rep": rep, "idle_cores": sess.N - n_p - n_t, **r})
+                print(f"[threads] {ds}/{w}/{m} rep{rep} n_p={n_p} n_t={n_t} X={r['X']:.1f} omega={r['omega']:.3f}",
+                      flush=True)
+        sess.close()
+
+
+def run_diag(cfg, budget, out, args):
+    """E2-slowdown check (reviewer V2 [25]). In one session per cell:
+    A  reference splits with E1 settings
+    B  a full PCB calibration exactly as in E2 (isolated probes first, then concurrent)
+    C  the reference splits again
+    D  the same kinds of probes in reverse order (concurrent grid first, then isolated P and T)
+    E  the reference splits again
+    Every reference measurement carries a machine-state snapshot (pcb/diag.py). Comparing A, C and E with each
+    other and with E1 shows whether throughput drops inside a session, and the snapshots show leftover workers,
+    frequency, power plan or background load."""
+    from pcb.calibrate import PROTOCOLS
+    from pcb.diag import snapshot
+
+    dc = cfg.get("diag", {})
+    warm, window = cfg.get("warm", 5), cfg.get("window", 20)
+    p = PROTOCOLS["revised"]
+    for ds, w, m in cells(cfg):
+        sess = make_session(cfg, ds, w, m, budget, 0, args)
+        N = sess.N
+        cell = dict(dataset=ds, workload=w, model=m, N=N)
+        refs = [n for n in dc.get("refs", [0, 1, N // 2, N - 2]) if 0 <= n < N]
+
+        def ref_block(phase):
+            for n_p in refs:
+                sess.restore()
+                snap = snapshot()
+                r = sess.measure(n_p, N - n_p, sess.mode, warm, window, seed=0)
+                out.write({"type": "diag_ref", **cell, "phase": phase, "snap": snap, **r})
+                print(f"[diag] {ds}/{w}/{m} {phase} n_p={n_p} X={r['X']:.1f} perf={snap['perf_pct']} "
+                      f"children={snap['n_children']} load={snap['load_pct']:.0f}%", flush=True)
+
+        ref_block("A_start")
+        sess.new_model(0)
+        log = calibrate(sess)
+        out.write({"type": "diag_calib", **cell, "phase": "B_calibration", "calib_log": log, "snap": snapshot()})
+        print(f"[diag] {ds}/{w}/{m} B_calibration t_cal={log['t_cal']:.0f}s", flush=True)
+        ref_block("C_after_calibration")
+        grid = sorted(set(min(max(0, n), N - 1) for n in p["grid"](N)))
+        for n_p in grid:
+            r = sess.measure(n_p, N - n_p, sess.mode, p["warm"], p["window"])
+            sess.restore()
+            out.write({"type": "diag_probe", **cell, "phase": "D_concurrent", **r})
+        for n in sorted(set(min(max(1, n), N - 1) for n in p["SP"](N))):
+            out.write({"type": "diag_probe", **cell, "phase": "D_isolated_P", **sess.iso_P(n, p["warm"], p["window"])})
+        for n in sorted(set(min(max(1, n), N - 1) for n in p["ST"](N))):
+            out.write({"type": "diag_probe", **cell, "phase": "D_isolated_T", **sess.iso_T(n, p["warm"], p["window"])})
+        sess.restore()
+        print(f"[diag] {ds}/{w}/{m} D_reversed done", flush=True)
+        ref_block("E_after_reversed")
+        sess.close()
+
+
+RUNNERS = {"sweep": run_sweep, "methods": run_methods, "online": run_online, "correctness": run_correctness,
+           "threads": run_threads, "diag": run_diag}
 
 
 def main():

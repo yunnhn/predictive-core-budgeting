@@ -49,6 +49,7 @@ class Monitor(threading.Thread):
             "threads_max": max(x["threads"] for x in s),
             "cpu_percent_mean": sum(x["cpu_percent"] for x in s) / len(s),
             "max_child_rss": max(x["max_child_rss"] for x in s),
+            "n_children_max": max(x["n_children"] for x in s),
             "main_rss": max(x["main_rss"] for x in s),
         }
         if freqs:

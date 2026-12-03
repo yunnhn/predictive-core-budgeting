@@ -1,0 +1,15 @@
+# E1 exhaustive sweep for V3 (RQ1 + oracle), 5 repetitions. Every laptop.
+name: e1_v3
+experiment: sweep
+datasets: [organamnist]
+workloads: [L, H]
+models: [resnet18, mobilenet_v2]
+subset: 12800
+batch: {L: 128, H: 64}
+reps: 5                # reviewer V2 [17]: at least 5 repetitions
+warm: 5
+window: 20
+iso_probes: false      # set true on 1-2 machines to analyze eta for every split
+affinity: count
+budget: {cpus: auto}
+out: results/raw

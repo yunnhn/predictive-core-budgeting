@@ -1,0 +1,17 @@
+# Smoke test of the threads runner (synthetic data). Run with --quick. Not for the paper.
+# n_p = 0 and 1 with fewer computation threads than N - n_p (idle cores), plus the budgeted split ("full")
+# as a same-session reference. Compare n_p = 0, n_t = 2 with the best light split of E1 (n_p = 10, n_t = 2).
+name: smoke_threads
+experiment: threads
+datasets: [synthetic]
+workloads: [L, H]
+models: [tiny_cnn]
+subset: 512
+batch: {L: 64, H: 16}
+reps: 1
+warm: 5
+window: 20
+threads: {n_p: [0, 1], n_t: [2, 4, 8, full]}
+affinity: count
+budget: {cpus: auto}
+out: results/smoke

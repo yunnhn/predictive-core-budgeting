@@ -1,0 +1,16 @@
+# E2 for V3 (RQ2): PCB against the PyTorch default, short sweep and Plumber-style. Oracle from E1 (same machine).
+name: e2_v3
+experiment: methods
+datasets: [organamnist]
+workloads: [L, H]
+models: [resnet18, mobilenet_v2]
+subset: 12800
+batch: {L: 128, H: 64}
+seeds: [0, 1, 2]
+methods: [pcb, default, short_sweep, plumber_style]   # V3: PCB + at most 2 baselines in the paper; plumber_style kept because it costs ~30 s
+eval: e1_lookup        # paper III-F: throughput of the chosen split read from E1
+eval_warm: 5           # only for configurations E1 does not contain (AUTOTUNE-style)
+eval_window: 20
+affinity: count
+budget: {cpus: auto}
+out: results/raw
