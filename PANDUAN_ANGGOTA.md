@@ -16,11 +16,10 @@ Selama berjalan, laptop **tidak boleh dipakai** sama sekali.
 4. Install library (beberapa menit):
    - Windows: `pip install -r requirements.txt`
    - Mac: `pip3 install -r requirements.txt`
-5. Siapkan data (10–40 menit, mengunduh ±1,8 GB, butuh ±3 GB ruang kosong):
-   `python data/prepare.py --dataset organamnist --subset 12800`
-   Kalau gagal ("Automatic download failed"): unduh manual
-   `https://zenodo.org/records/10519652/files/organamnist_224.npz?download=1`,
-   simpan sebagai `datasets/organamnist_224.npz`, lalu jalankan perintah tadi lagi.
+5. Siapkan data: unduh **data_organamnist_v3.zip** (±191 MB) dari GDrive Nandana, ekstrak ke folder
+   `predictive-core-budgeting` (hasilnya `datasets/organamnist.npz` dan `datasets/organamnist_224_jpeg/train_12800/`),
+   lalu cek dengan `python data/prepare.py --dataset organamnist --subset 12800`. Harus selesai dalam beberapa detik
+   tanpa mengunduh apa pun.
 
 > Di Mac, ganti semua `python` dengan `python3`.
 

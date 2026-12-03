@@ -6,10 +6,10 @@ Ikuti **satu per satu, berurutan**. Jangan loncat. Kalau bingung atau ada tulisa
 
 ## Yang perlu disiapkan
 - Laptop + **charger** (harus dicolok terus).
-- Internet (akan mengunduh ±2 GB).
-- Ruang kosong di disk C minimal **5 GB**.
+- Internet (mengunduh ±200 MB data dari GDrive + bahan Python).
+- Ruang kosong di disk C minimal **3 GB**.
 - Waktu kosong **±6 jam** (boleh dibagi 2 hari). Selama itu laptop **tidak boleh dipakai**.
-- File **predictive-core-budgeting_v3.zip** dari Nandana.
+- File **predictive-core-budgeting_v3.zip** dan link GDrive **data_organamnist_v3.zip** dari Nandana.
 
 ---
 
@@ -58,13 +58,39 @@ Tulisan kuning `WARNING` boleh diabaikan. Tulisan merah `ERROR` → screenshot k
 
 ---
 
-## BAGIAN 4 — Unduh data (sekali saja, ±10–40 menit)
+## BAGIAN 4 — Taruh data dari GDrive (sekali saja, ±10 menit)
 
+**Langkah 4.1 — Download**
+1. Buka link GDrive dari Nandana, klik file **data_organamnist_v3.zip**.
+2. Klik tombol **Download** (panah ke bawah) di kanan atas. Kalau muncul "Google Drive can't scan this file for viruses", klik **Download anyway**.
+3. Tunggu selesai. File ada di folder **Downloads** (±191 MB).
+
+**Langkah 4.2 — Ekstrak ke tempat yang benar** ⚠️ paling penting
+1. Klik kanan **data_organamnist_v3.zip** → **Extract All...**
+2. Di kotak tujuan, **hapus semua tulisannya**, ketik persis: `C:\FP\predictive-core-budgeting`
+3. Klik **Extract**, tunggu 1–3 menit. Kalau ditanya *Replace or skip*, pilih **Replace**.
+
+**Langkah 4.3 — Cek folder**
+Buka `C:\FP\predictive-core-budgeting\datasets`. Harus ada:
+```
+datasets
+├── organamnist.npz
+└── organamnist_224_jpeg
+    └── train_12800      ← isinya 000000.jpg ... 012799.jpg + labels.npy
+```
+Kalau jadi `datasets\datasets\...` atau ada folder `data_organamnist_v3` di tengah → salah tempat. Hapus hasil ekstrak itu, ulangi Langkah 4.2.
+
+**Langkah 4.4 — Tes data terbaca**
+Di jendela hitam (BAGIAN 2 langkah 3–5), ketik:
 ```
 python data/prepare.py --dataset organamnist --subset 12800
 ```
-Tunggu sampai selesai.
-Kalau muncul tulisan **"Automatic download failed"**, bilang ke grup, nanti dibantu.
+✅ Benar kalau dalam beberapa detik muncul:
+```
+train 28x28: 12800 images ready
+train 224x224 JPEG -> datasets\organamnist_224_jpeg	rain_12800
+```
+❌ Kalau muncul `Downloading` atau `Automatic download failed` → file tidak di tempat yang benar. Screenshot, kirim ke grup.
 
 ---
 
