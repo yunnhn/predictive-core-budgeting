@@ -1,0 +1,398 @@
+=== night1 start 00:17:18
+CPU: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+physical=12 logical=16
+budget B=[0, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15] (N=12, physical (heuristic: adjacent SMT siblings, P-cores first))
+torch default threads=12  memory=15.63 GB
+saved -> results/raw\env_laptop-nandana_20261204_001729.json
+machine=laptop-nandana N=12 budget=[0, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15] (physical (heuristic: adjacent SMT siblings, P-cores first)) default_threads=12
+[diag] organamnist/L/resnet18 A_start n_p=0 X=153.0 perf=55.614637 children=0 load=47%
+[diag] organamnist/L/resnet18 A_start n_p=1 X=155.5 perf=56.789523 children=0 load=18%
+[diag] organamnist/L/resnet18 A_start n_p=6 X=161.8 perf=56.550113 children=0 load=16%
+[diag] organamnist/L/resnet18 A_start n_p=10 X=219.0 perf=59.739995 children=0 load=30%
+[diag] organamnist/L/resnet18 B_calibration t_cal=279s
+[diag] organamnist/L/resnet18 C_after_calibration n_p=0 X=148.6 perf=60.015751 children=0 load=8%
+[diag] organamnist/L/resnet18 C_after_calibration n_p=1 X=165.5 perf=58.929501 children=0 load=12%
+[diag] organamnist/L/resnet18 C_after_calibration n_p=6 X=189.5 perf=76.15414 children=0 load=10%
+[diag] organamnist/L/resnet18 C_after_calibration n_p=10 X=231.5 perf=53.387444 children=0 load=14%
+[diag] organamnist/L/resnet18 D_reversed done
+[diag] organamnist/L/resnet18 E_after_reversed n_p=0 X=150.5 perf=70.129109 children=0 load=4%
+[diag] organamnist/L/resnet18 E_after_reversed n_p=1 X=161.2 perf=58.429135 children=0 load=18%
+[diag] organamnist/L/resnet18 E_after_reversed n_p=6 X=179.6 perf=56.606202 children=0 load=14%
+[diag] organamnist/L/resnet18 E_after_reversed n_p=10 X=214.1 perf=58.417994 children=0 load=17%
+[diag] organamnist/H/resnet18 A_start n_p=0 X=30.0 perf=58.071055 children=0 load=9%
+[diag] organamnist/H/resnet18 A_start n_p=1 X=49.3 perf=69.974704 children=0 load=19%
+[diag] organamnist/H/resnet18 A_start n_p=6 X=46.6 perf=47.364645 children=0 load=9%
+[diag] organamnist/H/resnet18 A_start n_p=10 X=38.7 perf=53.589432 children=0 load=14%
+[diag] organamnist/H/resnet18 B_calibration t_cal=262s
+[diag] organamnist/H/resnet18 C_after_calibration n_p=0 X=45.1 perf=82.842687 children=0 load=16%
+[diag] organamnist/H/resnet18 C_after_calibration n_p=1 X=59.6 perf=58.610456 children=0 load=14%
+[diag] organamnist/H/resnet18 C_after_calibration n_p=6 X=47.3 perf=58.318459 children=0 load=9%
+[diag] organamnist/H/resnet18 C_after_calibration n_p=10 X=37.5 perf=58.481066 children=0 load=14%
+[diag] organamnist/H/resnet18 D_reversed done
+[diag] organamnist/H/resnet18 E_after_reversed n_p=0 X=56.5 perf=37.596389 children=0 load=10%
+[diag] organamnist/H/resnet18 E_after_reversed n_p=1 X=62.7 perf=38.970887 children=0 load=8%
+[diag] organamnist/H/resnet18 E_after_reversed n_p=6 X=46.8 perf=57.470255 children=0 load=14%
+[diag] organamnist/H/resnet18 E_after_reversed n_p=10 X=37.8 perf=59.040999 children=0 load=14%
+done in 2009 s -> results/raw\e3_diag_laptop-nandana.jsonl
+machine=laptop-nandana N=12 budget=[0, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15] (physical (heuristic: adjacent SMT siblings, P-cores first)) default_threads=12
+[sweep] organamnist/L/resnet18 rep0 default n_p=0 X=152.8 omega=0.015 cv=0.03
+[sweep] organamnist/L/resnet18 rep0 split n_p=1 X=162.2 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep0 split n_p=9 X=241.3 omega=0.001 cv=0.05
+[sweep] organamnist/L/resnet18 rep0 split n_p=8 X=226.2 omega=0.001 cv=0.08
+[sweep] organamnist/L/resnet18 rep0 split n_p=5 X=181.2 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep0 split n_p=10 X=231.8 omega=0.001 cv=0.05
+[sweep] organamnist/L/resnet18 rep0 split n_p=2 X=164.0 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep0 split n_p=3 X=172.4 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep0 split n_p=7 X=192.5 omega=0.001 cv=0.07
+[sweep] organamnist/L/resnet18 rep0 split n_p=4 X=158.5 omega=0.001 cv=0.08
+[sweep] organamnist/L/resnet18 rep0 split n_p=0 X=145.0 omega=0.012 cv=0.20
+[sweep] organamnist/L/resnet18 rep0 split n_p=11 X=132.6 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep0 split n_p=6 X=187.7 omega=0.001 cv=0.07
+[sweep] organamnist/L/resnet18 rep1 default n_p=0 X=165.6 omega=0.013 cv=0.02
+[sweep] organamnist/L/resnet18 rep1 split n_p=7 X=208.0 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep1 split n_p=11 X=131.8 omega=0.000 cv=0.04
+[sweep] organamnist/L/resnet18 rep1 split n_p=0 X=163.0 omega=0.014 cv=0.04
+[sweep] organamnist/L/resnet18 rep1 split n_p=8 X=243.9 omega=0.001 cv=0.09
+[sweep] organamnist/L/resnet18 rep1 split n_p=5 X=188.8 omega=0.001 cv=0.05
+[sweep] organamnist/L/resnet18 rep1 split n_p=6 X=181.8 omega=0.001 cv=0.10
+[sweep] organamnist/L/resnet18 rep1 split n_p=3 X=151.1 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep1 split n_p=10 X=91.2 omega=0.000 cv=0.04
+[sweep] organamnist/L/resnet18 rep1 split n_p=4 X=150.1 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep1 split n_p=1 X=146.3 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep1 split n_p=9 X=112.5 omega=0.001 cv=0.02
+[sweep] organamnist/L/resnet18 rep1 split n_p=2 X=149.0 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep2 default n_p=0 X=143.7 omega=0.018 cv=0.02
+[sweep] organamnist/L/resnet18 rep2 split n_p=9 X=113.7 omega=0.001 cv=0.02
+[sweep] organamnist/L/resnet18 rep2 split n_p=11 X=57.1 omega=0.000 cv=0.03
+[sweep] organamnist/L/resnet18 rep2 split n_p=3 X=147.4 omega=0.001 cv=0.05
+[sweep] organamnist/L/resnet18 rep2 split n_p=4 X=146.2 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep2 split n_p=7 X=133.7 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep2 split n_p=6 X=141.6 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep2 split n_p=8 X=123.1 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep2 split n_p=2 X=160.8 omega=0.001 cv=0.07
+[sweep] organamnist/L/resnet18 rep2 split n_p=5 X=165.2 omega=0.001 cv=0.06
+[sweep] organamnist/L/resnet18 rep2 split n_p=10 X=220.3 omega=0.001 cv=0.14
+[sweep] organamnist/L/resnet18 rep2 split n_p=1 X=160.5 omega=0.002 cv=0.05
+[sweep] organamnist/L/resnet18 rep2 split n_p=0 X=160.0 omega=0.013 cv=0.08
+[sweep] organamnist/L/resnet18 rep3 default n_p=0 X=147.5 omega=0.012 cv=0.06
+[sweep] organamnist/L/resnet18 rep3 split n_p=1 X=157.3 omega=0.001 cv=0.06
+[sweep] organamnist/L/resnet18 rep3 split n_p=7 X=198.4 omega=0.001 cv=0.08
+[sweep] organamnist/L/resnet18 rep3 split n_p=10 X=140.5 omega=0.001 cv=0.51
+[sweep] organamnist/L/resnet18 rep3 split n_p=10 X=201.9 omega=0.001 cv=0.15
+[sweep] organamnist/L/resnet18 rep3 split n_p=0 X=160.0 omega=0.015 cv=0.04
+[sweep] organamnist/L/resnet18 rep3 split n_p=6 X=174.0 omega=0.001 cv=0.11
+[sweep] organamnist/L/resnet18 rep3 split n_p=11 X=132.6 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep3 split n_p=4 X=159.3 omega=0.001 cv=0.10
+[sweep] organamnist/L/resnet18 rep3 split n_p=5 X=143.2 omega=0.001 cv=0.08
+[sweep] organamnist/L/resnet18 rep3 split n_p=2 X=153.8 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep3 split n_p=8 X=195.5 omega=0.001 cv=0.21
+[sweep] organamnist/L/resnet18 rep3 split n_p=9 X=233.8 omega=0.001 cv=0.09
+[sweep] organamnist/L/resnet18 rep3 split n_p=3 X=159.8 omega=0.001 cv=0.07
+[sweep] organamnist/L/resnet18 rep4 default n_p=0 X=164.5 omega=0.015 cv=0.02
+[sweep] organamnist/L/resnet18 rep4 split n_p=11 X=132.8 omega=0.001 cv=0.05
+[sweep] organamnist/L/resnet18 rep4 split n_p=2 X=171.2 omega=0.001 cv=0.03
+[sweep] organamnist/L/resnet18 rep4 split n_p=8 X=210.5 omega=0.001 cv=0.12
+[sweep] organamnist/L/resnet18 rep4 split n_p=10 X=236.3 omega=0.001 cv=0.06
+[sweep] organamnist/L/resnet18 rep4 split n_p=5 X=189.0 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep4 split n_p=0 X=164.4 omega=0.011 cv=0.03
+[sweep] organamnist/L/resnet18 rep4 split n_p=9 X=242.2 omega=0.001 cv=0.12
+[sweep] organamnist/L/resnet18 rep4 split n_p=7 X=194.4 omega=0.001 cv=0.09
+[sweep] organamnist/L/resnet18 rep4 split n_p=6 X=190.3 omega=0.001 cv=0.06
+[sweep] organamnist/L/resnet18 rep4 split n_p=1 X=155.0 omega=0.002 cv=0.08
+[sweep] organamnist/L/resnet18 rep4 split n_p=4 X=179.6 omega=0.001 cv=0.04
+[sweep] organamnist/L/resnet18 rep4 split n_p=3 X=168.5 omega=0.001 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep0 default n_p=0 X=302.1 omega=0.019 cv=0.03
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=1 X=279.2 omega=0.002 cv=0.11
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=9 X=405.4 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=8 X=419.9 omega=0.002 cv=0.11
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=5 X=324.2 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=10 X=354.1 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=2 X=290.7 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=3 X=314.0 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=7 X=340.2 omega=0.002 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=4 X=310.6 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=0 X=261.9 omega=0.012 cv=0.12
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=11 X=223.3 omega=0.001 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep0 split n_p=6 X=331.4 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep1 default n_p=0 X=309.9 omega=0.019 cv=0.03
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=7 X=332.0 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=11 X=227.0 omega=0.001 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=0 X=282.5 omega=0.013 cv=0.10
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=8 X=411.7 omega=0.002 cv=0.10
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=5 X=320.4 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=6 X=321.3 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=3 X=315.7 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=10 X=352.8 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=4 X=317.0 omega=0.002 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=1 X=282.6 omega=0.002 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=9 X=406.4 omega=0.002 cv=0.09
+[sweep] organamnist/L/mobilenet_v2 rep1 split n_p=2 X=309.8 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep2 default n_p=0 X=305.4 omega=0.019 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=9 X=406.6 omega=0.002 cv=0.08
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=11 X=223.5 omega=0.001 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=3 X=313.8 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=4 X=273.6 omega=0.002 cv=0.11
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=7 X=245.7 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=6 X=248.7 omega=0.002 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=8 X=236.0 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=2 X=266.9 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=5 X=250.3 omega=0.004 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=10 X=176.8 omega=0.001 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=1 X=263.0 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep2 split n_p=0 X=240.3 omega=0.026 cv=0.12
+[sweep] organamnist/L/mobilenet_v2 rep3 default n_p=0 X=279.8 omega=0.025 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=1 X=259.7 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=7 X=245.1 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=10 X=179.9 omega=0.001 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=0 X=237.4 omega=0.024 cv=0.13
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=6 X=250.3 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=11 X=116.2 omega=0.001 cv=0.02
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=4 X=257.8 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=5 X=250.9 omega=0.002 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=2 X=262.7 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=8 X=236.1 omega=0.002 cv=0.08
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=9 X=218.2 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep3 split n_p=3 X=265.1 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep4 default n_p=0 X=279.5 omega=0.026 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=11 X=116.2 omega=0.001 cv=0.02
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=2 X=265.3 omega=0.002 cv=0.04
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=8 X=239.5 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=10 X=178.7 omega=0.001 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=5 X=250.5 omega=0.002 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=0 X=244.9 omega=0.027 cv=0.11
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=9 X=219.8 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=7 X=246.2 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=6 X=250.5 omega=0.002 cv=0.06
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=1 X=257.0 omega=0.002 cv=0.07
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=4 X=259.0 omega=0.002 cv=0.05
+[sweep] organamnist/L/mobilenet_v2 rep4 split n_p=3 X=265.3 omega=0.002 cv=0.05
+[sweep] organamnist/H/resnet18 rep0 default n_p=0 X=54.7 omega=0.206 cv=0.02
+[sweep] organamnist/H/resnet18 rep0 split n_p=1 X=57.4 omega=0.003 cv=0.03
+[sweep] organamnist/H/resnet18 rep0 split n_p=9 X=23.1 omega=0.001 cv=0.02
+[sweep] organamnist/H/resnet18 rep0 split n_p=8 X=29.5 omega=0.002 cv=0.01
+[sweep] organamnist/H/resnet18 rep0 split n_p=5 X=45.1 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep0 split n_p=10 X=16.6 omega=0.001 cv=0.02
+[sweep] organamnist/H/resnet18 rep0 split n_p=2 X=58.5 omega=0.003 cv=0.03
+[sweep] organamnist/H/resnet18 rep0 split n_p=3 X=54.2 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep0 split n_p=7 X=35.2 omega=0.002 cv=0.01
+[sweep] organamnist/H/resnet18 rep0 split n_p=4 X=50.4 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep0 split n_p=0 X=47.0 omega=0.185 cv=0.08
+[sweep] organamnist/H/resnet18 rep0 split n_p=11 X=9.0 omega=0.000 cv=0.01
+[sweep] organamnist/H/resnet18 rep0 split n_p=6 X=40.4 omega=0.002 cv=0.01
+[sweep] organamnist/H/resnet18 rep1 default n_p=0 X=53.5 omega=0.218 cv=0.02
+[sweep] organamnist/H/resnet18 rep1 split n_p=7 X=35.4 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep1 split n_p=11 X=9.0 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep1 split n_p=0 X=47.3 omega=0.189 cv=0.07
+[sweep] organamnist/H/resnet18 rep1 split n_p=8 X=29.6 omega=0.002 cv=0.01
+[sweep] organamnist/H/resnet18 rep1 split n_p=5 X=45.6 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep1 split n_p=6 X=40.7 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep1 split n_p=3 X=54.5 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep1 split n_p=10 X=17.0 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep1 split n_p=4 X=50.4 omega=0.002 cv=0.01
+[sweep] organamnist/H/resnet18 rep1 split n_p=1 X=59.4 omega=0.003 cv=0.04
+[sweep] organamnist/H/resnet18 rep1 split n_p=9 X=23.7 omega=0.001 cv=0.02
+[sweep] organamnist/H/resnet18 rep1 split n_p=2 X=58.7 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep2 default n_p=0 X=53.6 omega=0.222 cv=0.01
+[sweep] organamnist/H/resnet18 rep2 split n_p=9 X=23.3 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep2 split n_p=11 X=8.9 omega=0.000 cv=0.01
+[sweep] organamnist/H/resnet18 rep2 split n_p=3 X=54.7 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep2 split n_p=4 X=50.4 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep2 split n_p=7 X=35.6 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep2 split n_p=6 X=40.6 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep2 split n_p=8 X=29.6 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep2 split n_p=2 X=59.0 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep2 split n_p=5 X=45.4 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep2 split n_p=10 X=17.0 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep2 split n_p=1 X=59.3 omega=0.003 cv=0.04
+[sweep] organamnist/H/resnet18 rep2 split n_p=0 X=48.6 omega=0.191 cv=0.07
+[sweep] organamnist/H/resnet18 rep3 default n_p=0 X=53.5 omega=0.212 cv=0.01
+[sweep] organamnist/H/resnet18 rep3 split n_p=1 X=59.5 omega=0.003 cv=0.04
+[sweep] organamnist/H/resnet18 rep3 split n_p=7 X=35.2 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep3 split n_p=10 X=16.9 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep3 split n_p=0 X=46.5 omega=0.191 cv=0.09
+[sweep] organamnist/H/resnet18 rep3 split n_p=6 X=40.5 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep3 split n_p=11 X=8.9 omega=0.000 cv=0.01
+[sweep] organamnist/H/resnet18 rep3 split n_p=4 X=50.5 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep3 split n_p=5 X=45.7 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep3 split n_p=2 X=59.0 omega=0.003 cv=0.01
+[sweep] organamnist/H/resnet18 rep3 split n_p=8 X=29.6 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep3 split n_p=9 X=23.8 omega=0.001 cv=0.02
+[sweep] organamnist/H/resnet18 rep3 split n_p=3 X=54.6 omega=0.003 cv=0.01
+[sweep] organamnist/H/resnet18 rep4 default n_p=0 X=53.7 omega=0.213 cv=0.01
+[sweep] organamnist/H/resnet18 rep4 split n_p=11 X=9.0 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep4 split n_p=2 X=58.8 omega=0.003 cv=0.02
+[sweep] organamnist/H/resnet18 rep4 split n_p=8 X=29.5 omega=0.002 cv=0.01
+[sweep] organamnist/H/resnet18 rep4 split n_p=10 X=17.0 omega=0.001 cv=0.02
+[sweep] organamnist/H/resnet18 rep4 split n_p=5 X=45.4 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep4 split n_p=0 X=45.6 omega=0.171 cv=0.12
+[sweep] organamnist/H/resnet18 rep4 split n_p=9 X=23.6 omega=0.001 cv=0.01
+[sweep] organamnist/H/resnet18 rep4 split n_p=7 X=35.3 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep4 split n_p=6 X=40.3 omega=0.002 cv=0.02
+[sweep] organamnist/H/resnet18 rep4 split n_p=1 X=58.7 omega=0.003 cv=0.05
+[sweep] organamnist/H/resnet18 rep4 split n_p=4 X=50.5 omega=0.003 cv=0.01
+[sweep] organamnist/H/resnet18 rep4 split n_p=3 X=54.6 omega=0.003 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep0 default n_p=0 X=48.5 omega=0.178 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=1 X=52.6 omega=0.003 cv=0.10
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=9 X=33.7 omega=0.002 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=8 X=40.2 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=5 X=48.8 omega=0.044 cv=0.16
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=10 X=28.2 omega=0.002 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=2 X=56.7 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=3 X=56.1 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=7 X=45.0 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=4 X=53.9 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=0 X=44.1 omega=0.178 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=11 X=17.4 omega=0.001 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep0 split n_p=6 X=48.8 omega=0.003 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep1 default n_p=0 X=49.5 omega=0.177 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=7 X=45.7 omega=0.002 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=11 X=17.2 omega=0.001 cv=0.01
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=0 X=45.2 omega=0.171 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=8 X=41.4 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=5 X=49.6 omega=0.049 cv=0.18
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=6 X=48.8 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=3 X=55.4 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=10 X=27.9 omega=0.002 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=4 X=53.6 omega=0.003 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=1 X=57.2 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=9 X=35.4 omega=0.002 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep1 split n_p=2 X=57.2 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep2 default n_p=0 X=49.2 omega=0.184 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=9 X=35.3 omega=0.002 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=11 X=17.3 omega=0.001 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=3 X=54.6 omega=0.003 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=4 X=53.8 omega=0.003 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=7 X=45.1 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=6 X=48.2 omega=0.002 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=8 X=41.8 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=2 X=57.0 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=5 X=49.2 omega=0.047 cv=0.18
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=10 X=28.6 omega=0.002 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=1 X=55.1 omega=0.003 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep2 split n_p=0 X=44.4 omega=0.178 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep3 default n_p=0 X=49.5 omega=0.179 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=1 X=55.6 omega=0.003 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=7 X=45.4 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=10 X=28.4 omega=0.002 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=0 X=44.3 omega=0.180 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=6 X=49.6 omega=0.002 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=11 X=17.3 omega=0.001 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=4 X=54.6 omega=0.003 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=5 X=49.5 omega=0.035 cv=0.13
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=2 X=56.0 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=8 X=41.1 omega=0.002 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=9 X=35.5 omega=0.003 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep3 split n_p=3 X=55.7 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep4 default n_p=0 X=50.2 omega=0.177 cv=0.02
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=11 X=17.6 omega=0.001 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=2 X=56.2 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=8 X=41.2 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=10 X=28.2 omega=0.002 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=5 X=48.8 omega=0.037 cv=0.12
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=0 X=44.7 omega=0.172 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=9 X=35.4 omega=0.002 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=7 X=44.5 omega=0.002 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=6 X=48.0 omega=0.002 cv=0.04
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=1 X=55.0 omega=0.003 cv=0.05
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=4 X=53.4 omega=0.003 cv=0.03
+[sweep] organamnist/H/mobilenet_v2 rep4 split n_p=3 X=55.4 omega=0.003 cv=0.03
+done in 11996 s -> results/raw\e1_v3_laptop-nandana.jsonl
+machine=laptop-nandana N=12 budget=[0, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15] (physical (heuristic: adjacent SMT siblings, P-cores first)) default_threads=12
+[threads] organamnist/L/resnet18 rep0 n_p=0 n_t=2 X=96.4 omega=0.011
+[threads] organamnist/L/resnet18 rep0 n_p=1 n_t=2 X=94.6 omega=0.001
+[threads] organamnist/L/resnet18 rep0 n_p=1 n_t=11 X=149.5 omega=0.001
+[threads] organamnist/L/resnet18 rep0 n_p=1 n_t=4 X=127.6 omega=0.001
+[threads] organamnist/L/resnet18 rep0 n_p=0 n_t=4 X=126.8 omega=0.015
+[threads] organamnist/L/resnet18 rep0 n_p=1 n_t=8 X=147.3 omega=0.001
+[threads] organamnist/L/resnet18 rep0 n_p=0 n_t=12 X=140.3 omega=0.017
+[threads] organamnist/L/resnet18 rep0 n_p=0 n_t=8 X=149.7 omega=0.018
+[threads] organamnist/L/resnet18 rep1 n_p=0 n_t=4 X=125.9 omega=0.016
+[threads] organamnist/L/resnet18 rep1 n_p=1 n_t=8 X=151.9 omega=0.001
+[threads] organamnist/L/resnet18 rep1 n_p=1 n_t=4 X=127.8 omega=0.001
+[threads] organamnist/L/resnet18 rep1 n_p=0 n_t=2 X=94.8 omega=0.010
+[threads] organamnist/L/resnet18 rep1 n_p=1 n_t=11 X=135.0 omega=0.002
+[threads] organamnist/L/resnet18 rep1 n_p=0 n_t=8 X=150.1 omega=0.017
+[threads] organamnist/L/resnet18 rep1 n_p=1 n_t=2 X=95.9 omega=0.001
+[threads] organamnist/L/resnet18 rep1 n_p=0 n_t=12 X=139.8 omega=0.017
+[threads] organamnist/L/resnet18 rep2 n_p=0 n_t=12 X=140.4 omega=0.017
+[threads] organamnist/L/resnet18 rep2 n_p=0 n_t=2 X=95.7 omega=0.011
+[threads] organamnist/L/resnet18 rep2 n_p=1 n_t=8 X=153.1 omega=0.001
+[threads] organamnist/L/resnet18 rep2 n_p=0 n_t=4 X=128.2 omega=0.014
+[threads] organamnist/L/resnet18 rep2 n_p=1 n_t=11 X=147.8 omega=0.001
+[threads] organamnist/L/resnet18 rep2 n_p=1 n_t=2 X=95.9 omega=0.001
+[threads] organamnist/L/resnet18 rep2 n_p=1 n_t=4 X=129.3 omega=0.001
+[threads] organamnist/L/resnet18 rep2 n_p=0 n_t=8 X=149.6 omega=0.017
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=0 n_t=2 X=189.2 omega=0.020
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=1 n_t=2 X=188.4 omega=0.001
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=1 n_t=11 X=269.5 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=1 n_t=4 X=256.9 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=0 n_t=4 X=250.9 omega=0.030
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=1 n_t=8 X=261.2 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=0 n_t=12 X=241.7 omega=0.022
+[threads] organamnist/L/mobilenet_v2 rep0 n_p=0 n_t=8 X=255.8 omega=0.028
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=0 n_t=4 X=250.6 omega=0.028
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=1 n_t=8 X=261.9 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=1 n_t=4 X=256.8 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=0 n_t=2 X=185.3 omega=0.021
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=1 n_t=11 X=263.5 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=0 n_t=8 X=248.6 omega=0.029
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=1 n_t=2 X=188.5 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep1 n_p=0 n_t=12 X=225.3 omega=0.023
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=0 n_t=12 X=223.7 omega=0.024
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=0 n_t=2 X=184.1 omega=0.022
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=1 n_t=8 X=259.0 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=0 n_t=4 X=251.0 omega=0.027
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=1 n_t=11 X=250.7 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=1 n_t=2 X=186.7 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=1 n_t=4 X=256.9 omega=0.002
+[threads] organamnist/L/mobilenet_v2 rep2 n_p=0 n_t=8 X=254.4 omega=0.028
+[threads] organamnist/H/resnet18 rep0 n_p=0 n_t=2 X=16.3 omega=0.071
+[threads] organamnist/H/resnet18 rep0 n_p=1 n_t=2 X=17.4 omega=0.001
+[threads] organamnist/H/resnet18 rep0 n_p=1 n_t=11 X=59.2 omega=0.003
+[threads] organamnist/H/resnet18 rep0 n_p=1 n_t=4 X=30.4 omega=0.002
+[threads] organamnist/H/resnet18 rep0 n_p=0 n_t=4 X=27.3 omega=0.108
+[threads] organamnist/H/resnet18 rep0 n_p=1 n_t=8 X=51.0 omega=0.003
+[threads] organamnist/H/resnet18 rep0 n_p=0 n_t=12 X=47.2 omega=0.194
+[threads] organamnist/H/resnet18 rep0 n_p=0 n_t=8 X=42.9 omega=0.164
+[threads] organamnist/H/resnet18 rep1 n_p=0 n_t=4 X=27.2 omega=0.106
+[threads] organamnist/H/resnet18 rep1 n_p=1 n_t=8 X=51.0 omega=0.003
+[threads] organamnist/H/resnet18 rep1 n_p=1 n_t=4 X=30.1 omega=0.002
+[threads] organamnist/H/resnet18 rep1 n_p=0 n_t=2 X=16.3 omega=0.068
+[threads] organamnist/H/resnet18 rep1 n_p=1 n_t=11 X=60.6 omega=0.003
+[threads] organamnist/H/resnet18 rep1 n_p=0 n_t=8 X=43.0 omega=0.166
+[threads] organamnist/H/resnet18 rep1 n_p=1 n_t=2 X=17.5 omega=0.001
+[threads] organamnist/H/resnet18 rep1 n_p=0 n_t=12 X=46.7 omega=0.183
+[threads] organamnist/H/resnet18 rep2 n_p=0 n_t=12 X=47.8 omega=0.195
+[threads] organamnist/H/resnet18 rep2 n_p=0 n_t=2 X=16.2 omega=0.071
+[threads] organamnist/H/resnet18 rep2 n_p=1 n_t=8 X=51.2 omega=0.003
+[threads] organamnist/H/resnet18 rep2 n_p=0 n_t=4 X=27.2 omega=0.111
+[threads] organamnist/H/resnet18 rep2 n_p=1 n_t=11 X=58.7 omega=0.003
+[threads] organamnist/H/resnet18 rep2 n_p=1 n_t=2 X=17.4 omega=0.001
+[threads] organamnist/H/resnet18 rep2 n_p=1 n_t=4 X=30.4 omega=0.002
+[threads] organamnist/H/resnet18 rep2 n_p=0 n_t=8 X=43.2 omega=0.169
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=0 n_t=2 X=27.2 omega=0.113
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=1 n_t=2 X=30.2 omega=0.002
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=1 n_t=11 X=55.3 omega=0.003
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=1 n_t=4 X=43.5 omega=0.002
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=0 n_t=4 X=37.0 omega=0.144
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=1 n_t=8 X=53.7 omega=0.003
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=0 n_t=12 X=43.6 omega=0.173
+[threads] organamnist/H/mobilenet_v2 rep0 n_p=0 n_t=8 X=45.6 omega=0.174
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=0 n_t=4 X=36.7 omega=0.145
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=1 n_t=8 X=54.6 omega=0.003
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=1 n_t=4 X=42.5 omega=0.002
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=0 n_t=2 X=27.2 omega=0.115
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=1 n_t=11 X=55.3 omega=0.004
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=0 n_t=8 X=45.6 omega=0.174
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=1 n_t=2 X=30.6 omega=0.002
+[threads] organamnist/H/mobilenet_v2 rep1 n_p=0 n_t=12 X=44.9 omega=0.180
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=0 n_t=12 X=44.7 omega=0.181
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=0 n_t=2 X=27.3 omega=0.115
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=1 n_t=8 X=54.7 omega=0.003
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=0 n_t=4 X=37.4 omega=0.145
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=1 n_t=11 X=54.4 omega=0.003
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=1 n_t=2 X=30.6 omega=0.002
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=1 n_t=4 X=42.8 omega=0.002
+[threads] organamnist/H/mobilenet_v2 rep2 n_p=0 n_t=8 X=45.4 omega=0.172
+done in 2912 s -> results/raw\e3_threads_laptop-nandana.jsonl
+=== night1 end 05:00:13 rc=0

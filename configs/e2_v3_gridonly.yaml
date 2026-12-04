@@ -1,0 +1,17 @@
+# Add-on for laptops that already finished e2_v3.yaml: runs only the grid-only ablation (reviewer V2 [18]).
+# Same name as e2_v3, so the records are appended to results/raw/e2_v3_<machine>.jsonl next to the other methods.
+name: e2_v3
+experiment: methods
+datasets: [organamnist]
+workloads: [L, H]
+models: [resnet18, mobilenet_v2]
+subset: 12800
+batch: {L: 128, H: 64}
+seeds: [0, 1, 2]
+methods: [grid_only]
+eval: e1_lookup
+eval_warm: 5
+eval_window: 20
+affinity: count
+budget: {cpus: auto}
+out: results/raw
