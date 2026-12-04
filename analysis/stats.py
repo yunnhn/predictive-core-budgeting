@@ -321,8 +321,13 @@ def main():
     write_csv(os.path.join(a.out, "e3a_ablation.csv"), abl)
     write_csv(os.path.join(a.out, "prediction_quality.csv"), pred)
     write_csv(os.path.join(a.out, "eta_calibration.csv"), etas)
-    cmp_rows = compare(regret, ref="pcb" if "pcb" in regret else "pcb_v1")
+    ref = "pcb" if "pcb" in regret else "pcb_v1"
+    # Holm family = the two baselines of the paper (Sec. IV-D); other logged rules and ablations are
+    # tested separately and reported as secondary, without entering the family.
+    main = {m: v for m, v in regret.items() if m in (ref, "default", "short_sweep")}
+    cmp_rows = compare(main, ref=ref)
     write_csv(os.path.join(a.out, "rq2_tests.csv"), cmp_rows)
+    write_csv(os.path.join(a.out, "rq2_tests_secondary.csv"), compare(regret, ref=ref))
     write_csv(os.path.join(a.out, "e3b_online.csv"), online_table(recs))
     write_csv(os.path.join(a.out, "e4_correctness.csv"), correctness_table(recs))
 
