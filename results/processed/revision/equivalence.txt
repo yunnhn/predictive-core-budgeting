@@ -1,0 +1,9 @@
+default - pcb: mean 19.44 pp; laptop means laptop-Azra=20.48, laptop-farras=24.38, laptop-kasih=27.33, laptop-nandana=5.55
+  cluster bootstrap 95% CI [9.83, 28.29], 90% CI [11.37, 27.16]
+  mixed model (random laptop intercept): 19.44 pp, SE 4.83, z 4.02, p 0.0001
+  laptops where default worse on average: 4 of 4; sign over laptops p = 0.0625
+short_sweep - pcb: mean 0.04 pp; laptop means laptop-Azra=-0.35, laptop-farras=0.01, laptop-kasih=-0.16, laptop-nandana=0.66
+  cluster bootstrap 95% CI [-0.71, 0.66], 90% CI [-0.56, 0.55]
+  mixed model (random laptop intercept): 0.04 pp, SE 0.31, z 0.13, p 0.8950
+  TOST margin +-2.0 pp: p_lower 0.0000, p_upper 0.0000, p_TOST 0.0000; equivalent if 90% CI within +-2.0: True
+  cell-level TOST (t): 0.0000; (Wilcoxon): 0.0003

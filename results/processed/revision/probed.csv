@@ -1,0 +1,5 @@
+machine,N,probed_mean,frac_mean,frac_min,frac_max,curves,fallback,e_max_max,over5,over10,over20
+laptop-Azra,10,6.0,0.6,0.6,0.6,24,18,0.6568603904959162,20,18,13
+laptop-farras,8,5.75,0.71875,0.625,0.75,24,1,0.1119671462597031,4,1,0
+laptop-kasih,10,6.0,0.6,0.6,0.6,24,5,0.3584384713201784,10,5,2
+laptop-nandana,12,6.0,0.5,0.5,0.5,24,7,0.22185490060454569,11,7,3
