@@ -1,83 +1,122 @@
-# Predictive Core Budgeting — kode eksperimen Kelompok 8
+# Predict-then-Verify Core Budgeting (PCB)
 
-Kode ini menjalankan semua eksperimen di **Bab III (Methodology)** paper (versi `Kelompok8_Paper_3Chapter`) *Predictive Core Budgeting: Splitting CPU Cores Between Data Loading and Computation in CPU-Only Training*.
-Tujuannya: membagi N core fisik antara **worker DataLoader (n_p)** dan **thread komputasi (n_t)** dengan `n_p + n_t = N`.
+Code, configurations and raw logs for the paper *Predict-then-Verify Core Budgeting: Splitting CPU Cores Between PyTorch Data Workers and Compute Threads on Multicore Laptops* (Kelompok 8, TCC, Institut Teknologi Sepuluh Nopember, 2026).
 
-> Status: semua bagian kode sudah lolos smoke test dengan data sintetis. Hasil asli yang sudah ada baru **mini-pilot beban ringan** (`configs/p0_mini_light.yaml`, 1 ulangan, 20 Nov 2026, log di `results/raw_mini/`). Pilot lengkap dan E1–E4 belum dijalankan. Semua pengaturan bertanda `[proposed]` di config masih usulan.
+PCB divides a budget of N physical cores between n_p DataLoader workers and n_t computation threads, with n_p + n_t = N. It works in three steps:
 
-> **V3 (Desember 2026, setelah review V2):** anggota menjalankan `configs/e1_v3.yaml` (5 ulangan) dan `configs/e2_v3.yaml` (PCB vs default, short sweep, Plumber-style); lihat [PANDUAN_SUPER_MUDAH.md](PANDUAN_SUPER_MUDAH.md) atau [PANDUAN_ANGGOTA.md](PANDUAN_ANGGOTA.md). Laptop pilot juga menjalankan ablation grid-only, uji efek thread dan diagnosa sesi lambat; lihat [PANDUAN_NANDANA.md](PANDUAN_NANDANA.md). Hasil paper V2 ada di `results/raw_v2/`.
+1. A short calibration measures data preparation and computation in isolation.
+2. It fits a Universal Scalability Law curve to each and ranks the splits by the slower prediction.
+3. It runs the top-ranked splits and a coarse grid on the real training job and keeps the fastest.
 
-## 1. Instalasi
+## Status
+
+All runs reported in the paper are finished. No further experiments are planned for this version.
+
+| Laptop | `--machine` | CPU | N | Runs |
+| --- | --- | --- | --- | --- |
+| Pilot (P) | `laptop-nandana` | Intel Core i5-12500H | 12 | E1, E2 with ablation (b), E3 checks |
+| Laptop 2 (A) | `laptop-Azra` | Intel Core i5-1235U | 10 | E1, E2 |
+| Laptop 3 (F) | `laptop-farras` | AMD Ryzen 7 7840HS | 8 | E1, E2 |
+| Laptop 4 (K) | `laptop-kasih` | Intel Core i7-1355U | 10 | E1, E2 |
+
+All four laptops ran Windows 11 with PyTorch CPU builds (MKL, oneDNN). Python and PyTorch versions differ between laptops; the exact versions are in `results/raw/env_*.json`. Laptop 2 ran part of E1 on battery power.
+
+## Reproducing the paper
+
+### Install
 
 ```bash
 pip install -r requirements.txt
 ```
 
-PyTorch CPU sudah cukup, tidak perlu GPU. Versi torchvision harus cocok dengan versi torch (contoh: torch 2.13.0 ↔ torchvision 0.28.0).
+No GPU is needed. The torchvision version must match the torch version.
 
-## 2. Urutan kerja
+### Data
 
-| Langkah | Perintah | Bagian paper | Perkiraan waktu |
-| --- | --- | --- | --- |
-| 0. Cek kode jalan | `python scripts/run_experiment.py --config configs/smoke.yaml --quick` | — | beberapa menit |
-| 1. Catat lingkungan | `python scripts/env_record.py --machine laptop-nandana` | III-B, Tabel II | 10 detik |
-| 2. Siapkan data | `python data/prepare.py --dataset organamnist --subset 12800` | III-C | sekali saja; file 224×224 sekitar 2–3 GB, ekspor JPEG beberapa menit |
-| 2b. Mini-pilot (opsional) | `... --config configs/p0_mini_light.yaml` | III-O | sekitar 8 menit, hanya beban ringan |
-| 3. **Pilot** | `python scripts/run_experiment.py --config configs/p0_pilot.yaml --machine laptop-nandana` | III-O, Output 6 | sekitar 3 jam di Windows (lebih cepat di Linux) |
-| 4. E1 sapuan semua split | `... --config configs/e1_sweep.yaml` | III-L, RQ1 + oracle | sekitar 1,5 jam per mesin |
-| 5. E2 perbandingan metode | `... --config configs/e2_methods.yaml` | III-L, III-M, RQ2 | sekitar 4 jam per mesin |
-| 6. E3b adaptasi online (opsional, *future work* di paper) | `... --config configs/e3b_online.yaml` | III-K, RQ3 | sekitar 1 jam (2 mesin) |
-| 7. E3c anggaran kalibrasi | `... --config configs/e3c_budget.yaml` | III-F, RQ3 | sekitar 1 jam (2 mesin) |
-| 8. E4 cek akurasi (opsional, bukan RQ di paper) | `... --config configs/e4_correctness.yaml` | III-N | sekitar 2 jam (1 mesin) |
-| 9. Analisis | `python analysis/stats.py` lalu `python analysis/plots.py --machine laptop-nandana` | III-N, III-P | menit |
+```bash
+python data/prepare.py --dataset organamnist --subset 12800
+```
 
-Gunakan **nama `--machine` yang sama** untuk satu laptop di semua eksperimen. Analisis memakai nama itu untuk mencocokkan E2 dengan oracle dari E1.
+This step:
+- downloads OrganAMNIST from MedMNIST (CC BY 4.0);
+- takes the first 12,800 images of a seed-0 permutation of the training set;
+- exports the 224 × 224 images once as JPEG (quality 95) for the heavy workload.
 
-Sebelum menjalankan eksperimen sungguhan:
+### Experiments
 
-- Colok charger dan pilih mode daya performa tertinggi.
-- Tutup aplikasi lain.
-- Diamkan laptop 2 menit.
+Use the same `--machine` name for one laptop in every experiment. Run on mains power with other applications closed.
 
-## 3. Isi folder
+| Experiment | Command | Paper |
+| --- | --- | --- |
+| Environment record | `python scripts/env_record.py --machine <name>` | Table III |
+| E1: every split, 5 repetitions | `python scripts/run_experiment.py --config configs/e1_v3.yaml --machine <name>` | RQ1, oracle |
+| E2: PCB, default, short sweep, ablation (a) | `python scripts/run_experiment.py --config configs/e2_v3.yaml --machine <name>` | RQ2, RQ3 |
+| E2 on the pilot, with ablation (b) | `python scripts/run_experiment.py --config configs/e2_v3_pilot.yaml --machine laptop-nandana` | V-D |
+| E3 thread test (pilot) | `python scripts/run_experiment.py --config configs/e3_threads.yaml --machine laptop-nandana` | V-B |
+| E3 session check (pilot) | `python scripts/run_experiment.py --config configs/e3_diag.yaml --machine laptop-nandana` | V-E |
+
+`configs/e2_v3_gridonly.yaml` runs ablation (b) alone on a laptop that already finished `e2_v3.yaml`. It was not run on laptops 2–4.
+
+### Analysis and figures
+
+```bash
+python analysis/stats.py --raw results/raw --out results/processed
+python analysis/extra.py --raw results/raw --out results/processed
+python analysis/revision.py
+python analysis/fig_method.py
+python analysis/fig_percpu.py
+```
+
+| Script | Output | Paper |
+| --- | --- | --- |
+| `stats.py` | `results/processed/*.csv`: E1 means, regret, Wilcoxon with Holm, Kendall τ, MAPE, η, ablation (a) | Tables V–VII |
+| `extra.py` | `threads_test.csv`, `diag_refs.csv` (pilot checks) | V-B, V-E |
+| `revision.py` | `results/processed/revision/` (see below) | Tables V–VII, V-B to V-F |
+| `fig_method.py` | Figs. 1 and 2 (method illustrations, no measured data) | III |
+| `fig_percpu.py` | Fig. 3 (E1 per laptop) and Fig. 4 (per-cell regret) | V |
+
+`revision.py` adds analyses computed from the same logs, with no new runs:
+- Kruskal–Wallis per cell and the splits within noise of the best;
+- data wait of the default, the in-budget default and fixed rules (n_p = 2, ⌊N/2⌋, 4);
+- regret SD over seeds;
+- the mixed model, cluster bootstrap and TOST equivalence test (margin 2 regret points);
+- USL fallback counts and the probed share of splits;
+- the start-up cost model in seconds;
+- clock and load of the bimodal pilot repetitions.
+
+`REV_THRESH=1 python analysis/revision.py` also replays the selection with fit limits of 5%, 10% and 20%.
+
+## Repository layout
 
 ```
-pcb/            metode: session.py (probe & pengukuran), fit.py (kurva Amdahl/interpolasi),
-                calibrate.py (Algorithm 1), adapt.py (aturan online), train.py (training per epoch),
-                affinity.py (pinning & batas thread), topology.py (anggaran core B), monitor.py, envinfo.py
-baselines/      default, equal, manual, plumber_style, autotune_style, intel_style, proposed (pcb)
-configs/        satu YAML per eksperimen (P0, E1, E2, E3b, E3c, E4) + smoke test
-data/           prepare.py (unduh MedMNIST + ekspor JPEG 224×224)
+pcb/            method: session.py (probes), fit.py (USL fit and fallback), calibrate.py (Algorithm 1),
+                affinity.py (mask and thread limits), topology.py (core budget B), train.py, monitor.py, envinfo.py
+baselines/      PyTorch default, short sweep, PCB and the other rules logged during development
+configs/        one YAML per experiment; the paper uses e1_v3, e2_v3, e2_v3_pilot, e3_threads and e3_diag
+data/           prepare.py (MedMNIST download and JPEG export)
 scripts/        run_experiment.py, env_record.py
-analysis/       stats.py (regret, Wilcoxon + Holm, effect size, MAPE, Kendall τ), plots.py (Fig. 1)
-notebooks/      kaggle_run.ipynb, colab_run.ipynb
-results/raw/    log JSONL (jangan diedit), results/processed/ CSV, results/figures/
+analysis/       statistics, tables and figures
+results/raw/    JSONL logs of the runs in the paper (do not edit)
+results/raw_v2/ logs of the earlier paper version, including the discarded first E2 run
+results/processed/, results/figures/   generated tables and figures
 ```
 
-## 4. Hal teknis yang perlu dipahami
+## Technical notes
 
-- **Anggaran core B.** Satu CPU logis per core fisik, sehingga hyper-thread tidak dipakai. Di Linux topologinya dibaca dari sysfs. Di Windows dipakai heuristik: SMT sibling dianggap berpasangan (0,1), (2,3), …, dan P-core ada di depan. **Cek output `env_record.py`.** Kalau salah, tulis daftar CPU manual di config: `budget: {cpus: [0, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15]}`.
-- **Mode affinity.** Paper memakai **`count` (tanpa pinning)** untuk semua split; diatur lewat `affinity:` di config (default `count`). Mode lain tersedia untuk eksperimen tambahan.
+- **Core budget B.** B holds one logical CPU per physical core, set on the main process; workers inherit it.
+  - On Windows, the scripts assume that the hardware threads of one core are adjacent logical CPUs, P-cores first. This was not checked against the processor topology.
+  - If the assumption is wrong for a machine, list the CPUs by hand in the config, e.g. `budget: {cpus: [0, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15]}`.
+- **No pinning.** The paper uses affinity mode `count`: only the numbers of workers and threads are set, and the operating system places threads inside B.
+- **Workers.** Each worker is limited to one thread (torch, plus BLAS/OpenMP through threadpoolctl). The limits are logged in `results/raw/workers*.jsonl`.
+- **Start-up.** Workers are spawned on Windows and macOS, so each worker adds several seconds of start-up (about 3.5 s per worker on the pilot).
+  - The warm-up starts at the first batch, so start-up is outside the measurement window but inside the calibration time t_cal.
+  - On Linux, workers are forked and start much faster.
+- **Regret.** In E2 the throughput of the split each method chooses is read from E1 of the same laptop.
+- **Repeats.** A run whose batch-time coefficient of variation exceeds 0.25 is repeated once, and both runs enter the mean.
+- **η.** η = R_obs / R_iso is logged unclipped and is not used to choose the split.
 
-  | Mode | Perilaku |
-  | --- | --- |
-  | `pinned` | Thread komputasi dipasang ke B_t (core pertama), tiap worker ke satu core di B_p |
-  | `count` | Hanya jumlah thread dan worker yang diatur |
-  | `none` | Default PyTorch |
+## Citation and license
 
-  Persamaan `n_p + n_t = N` membatasi jumlah thread, **bukan** menjamin core eksklusif.
-- **Worker.** Tiap worker dibatasi 1 thread (torch + BLAS/OpenMP lewat threadpoolctl). Nilainya dicatat di `results/raw/workers.jsonl` untuk membuktikan batas itu benar-benar berlaku.
-- **Beban berat (H).** JPEG 224×224 → RandomRotation ±15° → RandomResizedCrop 112×112 → ColorJitter (brightness, contrast 0,2) → GaussianBlur (kernel 5) → normalisasi (paper III-B).
-- **E2.** Throughput split pilihan tiap metode **dibaca dari tabel E1** (paper III-F). Hanya konfigurasi yang tidak ada di E1 (AUTOTUNE-style, karena thread komputasinya default) yang diukur langsung.
-- **CV > 0,25.** Run diulang sekali dan kedua run disimpan (paper III-G).
-- **n_p = 0.** Tidak memakai rumus min(P,T), dan selalu diukur langsung saat kalibrasi.
-- **η** dicatat apa adanya di log kalibrasi, termasuk jika nilainya > 1. η **tidak** dipakai untuk memilih split, karena split dipilih dari throughput terukur.
-- **Windows.** Worker memakai metode spawn; di laptop i5-12500H start-up worker terukur 4–45 detik (makin banyak worker makin lama). Warm-up dihitung **sejak batch pertama**, jadi start-up tidak masuk jendela ukur, tetapi tetap dicatat sebagai `startup_s` dan masuk waktu kalibrasi `t_cal`. Akibatnya kalibrasi di Windows jauh lebih lama dari perkiraan ~1,5 menit di paper; di Linux (WSL2, Kaggle) worker memakai fork dan jauh lebih cepat.
-- **Kaggle/Colab.** CPU bisa berbeda di tiap sesi. Jalankan `env_record.py` di **setiap** sesi dan pakai nama mesin per sesi, misalnya `kaggle-s1`.
+If you use this code, cite the paper above. Code is released under the MIT License (see `LICENSE`). OrganAMNIST is distributed by MedMNIST under CC BY 4.0.
 
-## 5. Yang belum divalidasi
-
-- Kalibrasi, adaptasi online, dan semua baseline baru diuji dengan data sintetis dan model kecil (smoke test). Jalankan pilot dulu sebelum eksperimen besar.
-- Baseline manual memakai anggaran waktu wall-clock yang sama dengan `pcb` (termasuk start-up worker). Di Windows ini berarti hanya 2–3 probe yang muat; itu perilaku yang disengaja, bukan bug.
-- Plumber-style dan AUTOTUNE-style adalah **adaptasi prinsip**, bukan sistem asli. Penjelasannya ada di docstring masing-masing file.
-- Heuristik topologi di Windows belum diuji di semua laptop.
+Member guides in Indonesian: [PANDUAN_SUPER_MUDAH.md](PANDUAN_SUPER_MUDAH.md), [PANDUAN_ANGGOTA.md](PANDUAN_ANGGOTA.md), [PANDUAN_NANDANA.md](PANDUAN_NANDANA.md).

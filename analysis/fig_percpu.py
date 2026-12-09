@@ -4,11 +4,12 @@
 
 fig_e1_percpu.png : E1 throughput of every split, normalized to the best split of the same
                     laptop and cell (X / X*), against the share of cores given to data workers
-                    (n_p / N). One line per laptop, one panel per workload x model.
-fig_regret_percpu.png : mean regret over the four cells of each laptop for PCB, the short
-                    sweep and the PyTorch default (bars), with the individual cells as dots.
+                    (n_p / N), with +-1 SD bands. One line per laptop, one panel per workload x model.
+fig_regret_percpu.png : per-cell regret of the PyTorch default, prediction only (ablation (a)), PCB
+                    and the short sweep, one line per cell, one panel per laptop.
 
-Reads results/processed/e1_splits.csv, rq1_summary.csv and e2_methods.csv (from analysis/stats.py).
+Reads results/processed/e1_splits.csv, rq1_summary.csv, e2_methods.csv and e3a_ablation.csv
+(from analysis/stats.py).
 """
 import argparse
 import csv
