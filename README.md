@@ -26,10 +26,21 @@ All four laptops ran Windows 11 with PyTorch CPU builds (MKL, oneDNN). Python an
 ### Install
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
-No GPU is needed. The torchvision version must match the torch version.
+No GPU is needed. `requirements.txt` pins the exact versions of the pilot laptop (Python 3.10.11), where the analysis and figures were made.
+
+### Software versions
+
+Each laptop used its own Python environment. The versions below are read from `results/raw/env_*.json`.
+
+| Laptop | Python | torch | torchvision | numpy | Pillow | medmnist |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pilot (P) | 3.10.11 | 2.13.0 | 0.28.0 | 2.2.6 | 12.3.0 | 3.0.2 |
+| Laptop 2 (A) | 3.11.9 | 2.11.0 | 0.26.0 | 2.2.6 | 12.3.0 | 3.0.2 |
+| Laptop 3 (F) | 3.11.9 | 2.9.0 | 0.24.0 | 1.26.4 | 11.0.0 | 3.0.2 |
+| Laptop 4 (K) | 3.12.6 | 2.14.1 | 0.29.2 | 1.26.4 | 10.1.0 | 3.0.2 |
 
 ### Data
 
@@ -99,6 +110,7 @@ analysis/       statistics, tables and figures
 results/raw/    JSONL logs of the runs in the paper (do not edit)
 results/raw_v2/ logs of the earlier paper version, including the discarded first E2 run
 results/processed/, results/figures/   generated tables and figures
+paper/          final paper (PDF) and its Word source
 ```
 
 ## Technical notes
